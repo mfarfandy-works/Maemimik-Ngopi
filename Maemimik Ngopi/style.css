@@ -1,0 +1,785 @@
+/* ==========================================================
+   style.css  -  SEMUA TAMPILAN (warna, ukuran, animasi)
+   Dipanggil dari index.html lewat <link rel="stylesheet" href="style.css">
+   Isi: 1 Warna & dasar | 2 Navbar | 3 Hero (video) | 4 Judul bagian
+         5 Menu | 6 Pesanan & QR | 7 Efek scroll | 8 Tombol melayang, notif, footer | 9 HP
+   ========================================================== */
+
+/* ==========================================================
+   1. WARNA & DASAR
+   Mau ganti tema? Cukup ubah warna di :root di bawah ini.
+   ========================================================== */
+:root {
+  /* background halaman (krem) */
+  --bg: #fbf5ee;
+  /* warna teks utama (cokelat gelap) */
+  --ink: #2a1608;
+  --muted: #80665a;
+  --card: #fff;
+  /* orange tua */
+  --o1: #9a3a0a;
+  /* orange utama (paling sering dipakai) */
+  --o2: #d9621a;
+  /* orange amber terang */
+  --o3: #f0a04b;
+  /* emas untuk aksen */
+  --gold: #ebc48e;
+  /* cokelat gelap (footer, kotak total, overlay) */
+  --espresso: #1e0f06;
+  /* gradasi orange premium untuk tombol */
+  --grad: linear-gradient(135deg, #9a3a0a 0%, #d9621a 55%, #f0a04b 100%);
+  --line: rgba(120, 60, 10, 0.12);
+  --shadow: 0 18px 40px -18px rgba(120, 50, 5, 0.35);
+  --glow: 0 12px 28px -8px rgba(217, 98, 26, 0.55);
+  --r: 28px;
+}
+/* Reset: hapus jarak bawaan browser biar ukuran konsisten */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+/* Scroll halus saat klik link #menu / #pesan */
+html {
+  scroll-behavior: smooth;
+}
+/* BACKGROUND HALAMAN: krem + dua cahaya orange samar, font & warna teks utama */
+body {
+  font-family:
+    "Plus Jakarta Sans",
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    Arial,
+    sans-serif;
+  color: var(--ink);
+  line-height: 1.5;
+  background:
+    radial-gradient(
+      900px 500px at 90% -5%,
+      rgba(240, 160, 75, 0.22),
+      transparent 60%
+    ),
+    radial-gradient(
+      700px 500px at -10% 40%,
+      rgba(217, 98, 26, 0.09),
+      transparent 60%
+    ),
+    var(--bg);
+  padding: 0 20px 110px;
+  -webkit-font-smoothing: antialiased;
+}
+button,
+input {
+  font-family: inherit;
+}
+/* Pembungkus isi biar rapi di tengah (maks 1180px) */
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+/* Sembunyikan elemen. Dipakai script.js untuk kotak QR, status, tombol melayang */
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================
+   2. NAVBAR (bar atas)
+   Dipakai di: <header> index.html. Isi: foto profil/logo, link, tombol musik
+   ========================================================== */
+/* Navbar ikut nempel di atas saat di-scroll */
+header {
+  position: sticky;
+  top: 14px;
+  z-index: 50;
+  margin: 14px auto 22px;
+  max-width: 1180px;
+}
+/* Bar transparan berbentuk pill (efek kaca) */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px 10px 14px;
+  border-radius: 999px;
+  background: rgba(255, 250, 244, 0.78);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 30px -14px rgba(120, 50, 5, 0.3);
+}
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+/* FOTO PROFIL / LOGO (asssets/logo.jpg): bulat dengan cincin orange. Dipakai juga di footer */
+.foto-logo {
+  width: 42px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 3.5px var(--o2);
+}
+.brand-name {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: -0.01em;
+  color: var(--o1);
+}
+/* Link "Menu" & "Pesanan" di navbar (disembunyikan di HP) */
+.links {
+  display: flex;
+  gap: 6px;
+}
+.links a {
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--ink);
+  text-decoration: none;
+  transition: 0.2s;
+}
+.links a:hover {
+  background: rgba(217, 98, 26, 0.12);
+  color: var(--o1);
+}
+/* TOMBOL MUSIK: gradasi orange. Fungsinya ada di aturMusik() script.js */
+#btnMusik {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--grad);
+  color: #fff;
+  border: 0;
+  padding: 11px 18px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.86rem;
+  cursor: pointer;
+  box-shadow: var(--glow);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+#btnMusik:hover {
+  transform: translateY(-2px);
+}
+/* Equalizer kecil di tombol musik; bergerak kalau tombol punya class .playing */
+.eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+.eq i {
+  width: 3px;
+  height: 5px;
+  background: #fff;
+  border-radius: 2px;
+}
+.playing .eq i {
+  animation: eq 0.8s ease-in-out infinite;
+}
+.playing .eq i:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.playing .eq i:nth-child(3) {
+  animation-delay: 0.4s;
+}
+@keyframes eq {
+  0%,
+  100% {
+    height: 4px;
+  }
+  50% {
+    height: 14px;
+  }
+}
+
+/* ==========================================================
+   3. HERO (video cinematic + judul)
+   Dipakai di: <section class="hero"> index.html
+   ========================================================== */
+/* Kotak besar hero; isinya video + teks */
+.hero {
+  position: relative;
+  border-radius: 40px;
+  overflow: hidden;
+  min-height: clamp(460px, 72vh, 640px);
+  display: flex;
+  align-items: flex-end;
+  background: var(--espresso);
+  box-shadow: 0 30px 60px -28px rgba(90, 35, 0, 0.6);
+  isolation: isolate;
+}
+/* BACKGROUND VIDEO (asssets/cinematic.mp4): menutup seluruh hero di lapisan paling belakang */
+.video-banner {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+/* Lapisan gelap di atas video supaya tulisan putih tetap kebaca */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(30, 15, 6, 0.25) 0%,
+      rgba(30, 15, 6, 0.15) 35%,
+      rgba(30, 15, 6, 0.88) 100%
+    ),
+    linear-gradient(110deg, rgba(154, 58, 10, 0.55), transparent 60%);
+}
+/* Teks hero (di atas video) */
+.hero-in {
+  padding: clamp(24px, 5vw, 56px);
+  max-width: 760px;
+  color: #fff;
+}
+/* Label kecil "Suasana Nongkrong" */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+/* Titik berkedip di dalam label */
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--o3);
+  box-shadow: 0 0 0 0 rgba(240, 160, 75, 0.7);
+  animation: pulse 1.8s infinite;
+}
+@keyframes pulse {
+  70% {
+    box-shadow: 0 0 0 10px rgba(240, 160, 75, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(240, 160, 75, 0);
+  }
+}
+/* Judul besar; kata "Maemimik" berwarna emas (.hero h1 em) */
+.hero h1 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(2.4rem, 7vw, 4.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  margin: 18px 0 26px;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.35);
+}
+.hero h1 em {
+  font-style: normal;
+  background: linear-gradient(120deg, #f7c77e, #f0a04b 60%, #e8731a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* TOMBOL UTAMA: dipakai "Lihat Menu", "Pesan Sekarang", "Sudah Bayar" */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 28px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--grad);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow:
+    var(--glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 18px 34px -8px rgba(217, 98, 26, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* ==========================================================
+   4. JUDUL BAGIAN
+   Jarak antar bagian + judul "Daftar Menu" (.kicker = tulisan kecil di atas judul)
+   ========================================================== */
+section {
+  margin-top: 72px;
+}
+.sec-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  gap: 16px;
+}
+.kicker {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--o2);
+}
+h2 {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(1.9rem, 4vw, 2.7rem);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-top: 6px;
+}
+h2::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--grad);
+  margin-top: 14px;
+}
+
+/* ==========================================================
+   5. MENU (kartu makanan & minuman)
+   Kartu dibuat otomatis oleh script.js, wadahnya #wadahMenu
+   ========================================================== */
+/* Susunan kartu: otomatis 1-3 kolom sesuai lebar layar */
+.grid-menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 22px;
+}
+/* Satu kartu menu */
+.kartu {
+  background: var(--card);
+  border-radius: var(--r);
+  padding: 12px 12px 18px;
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 24px -16px rgba(120, 50, 5, 0.25);
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.35s;
+}
+.kartu:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow);
+}
+/* Foto menu: sudut bulat, zoom pelan saat di-hover */
+.foto {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  aspect-ratio: 4/3;
+}
+.foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s;
+}
+.kartu:hover .foto img {
+  transform: scale(1.08);
+}
+.foto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 60%, rgba(30, 15, 6, 0.25));
+}
+.info {
+  padding: 16px 8px 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+}
+.kartu h4 {
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.harga {
+  margin-top: 4px;
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--o2);
+}
+/* Tombol "+ Pilih" -> memanggil tambah() di script.js */
+.kartu button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--ink);
+  color: #fff;
+  border: 0;
+  padding: 11px 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: 0.25s;
+}
+.kartu button:hover {
+  background: var(--grad);
+  box-shadow: var(--glow);
+}
+.kartu button:active {
+  transform: scale(0.94);
+}
+
+/* ==========================================================
+   6. PESANAN, QR, STATUS
+   Dipakai di: <section id="pesan"> index.html
+   ========================================================== */
+/* Kotak putih besar: kiri daftar pesanan, kanan form nomor meja */
+.kotak-pesan {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 26px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 36px;
+  padding: clamp(20px, 4vw, 40px);
+  box-shadow: var(--shadow);
+}
+.kotak-pesan h3 {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.5rem;
+  margin-bottom: 14px;
+}
+/* Daftar pesanan (isi ditambah script.js). li.kosong = tampilan "Belum ada pesanan" */
+#daftarPesanan {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  max-height: 300px;
+  overflow: auto;
+}
+#daftarPesanan li {
+  padding: 13px 16px;
+  border-radius: 16px;
+  background: #fdf3e7;
+  border: 1px solid rgba(217, 98, 26, 0.14);
+  font-weight: 600;
+  font-size: 0.92rem;
+  animation: muncul 0.35s ease;
+}
+#daftarPesanan li.kosong {
+  background: transparent;
+  border: 1.5px dashed rgba(217, 98, 26, 0.35);
+  color: var(--muted);
+  text-align: center;
+  font-weight: 500;
+}
+/* Kotak total harga: gelap dengan angka emas */
+.total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  padding: 18px 22px;
+  border-radius: 20px;
+  background: var(--espresso);
+  color: #fff;
+  font-weight: 600;
+}
+.total span {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  background: linear-gradient(120deg, #f7c77e, #f0a04b);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* Form nomor meja + tombol Pesan Sekarang */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  justify-content: center;
+  padding: 26px;
+  border-radius: 26px;
+  background: linear-gradient(160deg, #fff6ea, #fde7cf);
+  border: 1px solid rgba(217, 98, 26, 0.18);
+}
+.form label {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--o1);
+}
+input {
+  width: 100%;
+  padding: 16px 20px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(217, 98, 26, 0.25);
+  background: #fff;
+  font-size: 1rem;
+  color: var(--ink);
+  outline: 0;
+  transition: 0.2s;
+}
+input:focus {
+  border-color: var(--o2);
+  box-shadow: 0 0 0 4px rgba(217, 98, 26, 0.15);
+}
+.btn-co {
+  justify-content: center;
+  width: 100%;
+}
+/* Kotak QR & kotak status melebar penuh di bawah form */
+.qr-box,
+/* Kotak status "Pembayaran Diterima" (hijau) */
+.status-box {
+  grid-column: 1/-1;
+}
+/* Kotak QRIS: muncul setelah klik Pesan Sekarang */
+.qr-box {
+  text-align: center;
+  padding: 28px;
+  border-radius: 28px;
+  background: #fff9f2;
+  border: 2px dashed rgba(217, 98, 26, 0.45);
+  animation: muncul 0.45s ease;
+}
+.qr-box h4 {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.3rem;
+}
+.qr-box img {
+  display: block;
+  margin: 18px auto;
+  border: 8px solid #fff;
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+}
+#tagihanQR {
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--o1);
+  margin-bottom: 16px;
+}
+.status-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 26px;
+  border-radius: 26px;
+  line-height: 1.7;
+  background: linear-gradient(135deg, #eef8f0, #ddf1e2);
+  border: 1px solid #8ccb9b;
+  color: #173d24;
+}
+/* Animasi goyang saat pembayaran sukses + emoji 🎉 yang joget */
+.animasi-sukses {
+  animation: goyang 0.6s ease;
+}
+.maskot-lucu {
+  font-size: 2.8rem;
+  animation: joget 0.7s ease infinite;
+}
+/* Definisi animasi: muncul (kartu/list), goyang (status), joget (emoji) */
+@keyframes muncul {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes goyang {
+  0% {
+    transform: scale(0.85) rotate(-3deg);
+  }
+  25% {
+    transform: scale(1.04) rotate(3deg);
+  }
+  50% {
+    transform: scale(0.98) rotate(-2deg);
+  }
+  75% {
+    transform: scale(1.02) rotate(2deg);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes joget {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-8px) rotate(10deg);
+  }
+}
+/* ==========================================================
+   7. EFEK MUNCUL SAAT SCROLL
+   Bagian menu & pesanan fade-in. Class .in ditambah script.js (bagian 7)
+   ========================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* FLOAT CART + TOAST + FOOTER */
+/* ==========================================================
+   8. TOMBOL MELAYANG, NOTIF, FOOTER
+   ========================================================== */
+/* TOMBOL MELAYANG bawah layar: jumlah item + total, klik -> #pesan */
+.fab {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translate(-50%, 0);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px 10px 22px;
+  border-radius: 999px;
+  background: rgba(30, 15, 6, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.92rem;
+  box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(240, 160, 75, 0.35);
+  transition: 0.3s;
+}
+.fab b {
+  background: var(--grad);
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+}
+.fab.hidden {
+  display: flex !important;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 30px);
+}
+/* NOTIF KECIL di atas layar (ganti alert) */
+.toast {
+  position: fixed;
+  top: 92px;
+  left: 50%;
+  transform: translate(-50%, -20px);
+  z-index: 90;
+  background: var(--espresso);
+  color: #fff;
+  padding: 14px 24px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  border: 1px solid var(--o3);
+  box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.35s;
+  max-width: 92vw;
+  text-align: center;
+}
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+/* Footer gelap di paling bawah */
+footer {
+  margin: 80px auto 0;
+  max-width: 1180px;
+  border-radius: 36px;
+  background: var(--espresso);
+  color: rgba(255, 255, 255, 0.75);
+  padding: 34px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  border-top: 3px solid var(--o2);
+}
+footer .brand-name {
+  color: var(--o3);
+}
+/* ==========================================================
+   9. HP & LAYAR KECIL
+   ========================================================== */
+/* Link navbar disembunyikan, kotak pesan jadi 1 kolom */
+@media (max-width: 820px) {
+  .links {
+    display: none;
+  }
+  .kotak-pesan {
+    grid-template-columns: 1fr;
+  }
+  .brand-name {
+    font-size: 1.02rem;
+  }
+  #btnMusik {
+    padding: 10px 14px;
+  }
+  .hero {
+    border-radius: 30px;
+  }
+  .status-box {
+    flex-direction: column;
+    text-align: center;
+  }
+  footer {
+    padding: 26px;
+    justify-content: center;
+    text-align: center;
+  }
+}
+/* Matikan animasi kalau perangkat diatur "kurangi gerakan" (aksesibilitas) */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

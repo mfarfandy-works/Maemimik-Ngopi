@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Warkop Maemimik Ngopi</title>
+<!-- Font dari Google Fonts (butuh internet, kalau offline pakai font bawaan) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Panggil file CSS (tampilan) -->
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<!--
+  PETA FILE (semua ada di satu folder)
+  index.html -> kerangka & isi halaman (file ini)
+  style.css  -> semua tampilan, dipanggil di <head>
+  script.js  -> semua fungsi, dipanggil paling bawah
+  asssets/   -> logo.jpg (foto profil), cinematic.mp4 (video background),
+                bgm.mp3 (musik), animasilucu.gif (belum dipakai)
+
+  LINK ANTARA BAGIAN (klik -> loncat ke)
+  Navbar "Menu"         -> #menu
+  Navbar "Pesanan"      -> #pesan
+  Tombol "Lihat Menu"   -> #menu
+  Tombol melayang bawah -> #pesan
+  Link luar: Google Fonts (font), Unsplash (foto menu), qrserver (gambar QR)
+-->
+
+<!-- ===== 1. NAVBAR: foto profil + link + tombol musik ===== -->
+<header>
+  <div class="nav">
+    <!-- FOTO PROFIL / LOGO: asssets/logo.jpg (bulat, pojok kiri) + nama warkop -->
+    <div class="brand-logo">
+      <img src="asssets/logo.jpg" alt="Logo Maemimik Ngopi" class="foto-logo">
+      <span class="brand-name">Maemimik Ngopi</span>
+    </div>
+    <!-- LINK NAVIGASI: "Menu" -> #menu, "Pesanan" -> #pesan (hilang di HP) -->
+    <nav class="links"><a href="#menu">Menu</a><a href="#pesan">Pesanan</a></nav>
+    <!-- MUSIK BACKGROUND: asssets/bgm.mp3, diulang terus. Dikontrol tombol di bawah lewat aturMusik() -->
+    <audio id="musik" loop>
+      <source src="asssets/bgm.mp3" type="audio/mpeg">
+    </audio>
+    <!-- TOMBOL MUSIK: klik = putar/jeda. 3 garis kecil = equalizer saat musik jalan -->
+    <button id="btnMusik" onclick="aturMusik()"><span class="eq"><i></i><i></i><i></i></span><span id="labelMusik">Putar Musik</span></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ===== 2. HERO: video cinematic sebagai background + judul ===== -->
+  <section class="hero" style="margin-top:0">
+    <!-- BACKGROUND VIDEO: asssets/cinematic.mp4 (otomatis jalan, tanpa suara, loop) -->
+    <video autoplay muted loop playsinline class="video-banner">
+      <source src="asssets/cinematic.mp4" type="video/mp4">
+    </video>
+    <!-- ISI HERO: label kecil, judul besar, tombol -->
+    <div class="hero-in">
+      <span class="chip"><span class="dot"></span>Suasana Nongkrong</span>
+      <h1>Warkop <em>Maemimik</em> Ngopi</h1>
+      <!-- TOMBOL "Lihat Menu": link ke bagian #menu di bawah -->
+      <a href="#menu" class="btn">Lihat Menu <span>→</span></a>
+    </div>
+  </section>
+
+  <!-- ===== 3. DAFTAR MENU (id="menu" = tujuan link navbar & tombol hero) ===== -->
+  <section id="menu" class="reveal">
+    <div class="sec-head"><div><span class="kicker">Warkop Maemimik Ngopi</span><h2>Daftar Menu</h2></div></div>
+    <!-- WADAH KARTU MENU: sengaja kosong, diisi otomatis oleh script.js (bagian 1 & 2) -->
+    <div id="wadahMenu" class="grid-menu"></div>
+  </section>
+
+  <!-- ===== 4. PESANAN & PEMBAYARAN (id="pesan" = tujuan link navbar & tombol melayang) ===== -->
+  <section id="pesan" class="reveal">
+    <div class="kotak-pesan">
+      <div>
+        <h3>Pesanan Anda</h3>
+        <!-- KIRI: daftar pesanan (ditambah tambah() tiap klik "+ Pilih") + total harga -->
+        <ul id="daftarPesanan"><li class="kosong">Belum ada pesanan.</li></ul>
+        <p class="total">Total <span id="totalHarga">Rp 0</span></p>
+      </div>
+      <!-- KANAN: input nomor meja + tombol "Pesan Sekarang" -> tampilkanQR() -->
+      <div class="form">
+        <label for="nomorMeja">Nomor Meja</label>
+        <input type="text" id="nomorMeja" placeholder="Masukkan Nomor Meja">
+        <button class="btn btn-co" onclick="tampilkanQR()">Pesan Sekarang</button>
+      </div>
+
+      <!-- KOTAK QRIS: muncul setelah "Pesan Sekarang". Gambar QR dari api.qrserver.com (butuh internet). Tombol "Sudah Bayar" -> konfirmasiBayar() -->
+      <div id="kotakQR" class="qr-box hidden">
+        <h4>Scan QRIS untuk Bayar</h4>
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=BayarWarkopMaemimik" alt="QR Pembayaran" width="160" height="160">
+        <p id="tagihanQR"></p>
+        <button class="btn" onclick="konfirmasiBayar()">✅ Sudah Bayar</button>
+      </div>
+
+      <!-- STATUS PESANAN: muncul setelah "Sudah Bayar" (bunyi ting + emoji 🎉). Isinya dibuat script.js -->
+      <div id="statusPesanan" class="status-box hidden"></div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== 5. FOOTER: logo kecil + tahun otomatis (script.js bagian 7) ===== -->
+<footer>
+  <span class="brand-logo"><img src="asssets/logo.jpg" alt="" class="foto-logo"><span class="brand-name">Warkop Maemimik Ngopi</span></span>
+  <span>© <span id="tahun"></span> Maemimik Ngopi</span>
+</footer>
+
+<!-- TOMBOL MELAYANG bawah layar: muncul kalau sudah ada pesanan, klik -> #pesan -->
+<a href="#pesan" id="fab" class="fab hidden"><span id="fabItem">0 item</span><b id="fabTotal">Rp 0</b></a>
+<!-- NOTIF KECIL (toast): muncul kalau menu / nomor meja belum diisi -->
+<div id="toast" class="toast"></div>
+
+<!-- Panggil file JS (fungsi). Taruh paling bawah supaya semua elemen di atas sudah ada -->
+<script src="script.js"></script>
+</body>
+</html>
